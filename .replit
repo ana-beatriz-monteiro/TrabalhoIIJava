@@ -1,0 +1,24 @@
+modules = ["java-graalvm22.3"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Java: main.java"
+
+[[workflows.workflow]]
+name = "Java: main.java"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "sh -c 'if [ -s main.java ]; then javac main.java && java Main; else echo \"main.java está vazio; nada para executar.\"; fi'"
+
+[workflows.workflow.metadata]
+outputType = "console"
